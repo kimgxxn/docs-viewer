@@ -2868,7 +2868,7 @@ body.resizing iframe{pointer-events:none}
 .drive-pane input{background:var(--panel);border:1px solid var(--border);border-radius:7px;
   padding:5px 8px;outline:none;width:100%}
 .btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:7px;padding:5px 12px;
-  cursor:pointer;font-size:12.5px;font-weight:600}
+  cursor:pointer;font-size:12.5px;font-weight:600;white-space:nowrap}
 .btn.sec{background:var(--panel);color:var(--fg);border:1px solid var(--border);font-weight:500}
 .row{display:flex;gap:6px;align-items:center}
 
@@ -4365,6 +4365,15 @@ function initDrive(){
   var last = LS.get('driveLast', 'root');
   if (st.authed) driveList(last);
 }
+// OAuth 는 새 탭에서 끝나므로, 연결 링크가 떠 있던 채로 뷰어 탭에 돌아오면 Drive 탭을 다시 그린다
+window.addEventListener('focus', function(){
+  var p = $('#drive-pane');
+  if (!p.querySelector('a[href="/oauth/start"]')) return;
+  api('/api/gdrive/status').then(function(s){
+    CFG.drive = s; delete p.dataset.init;
+    if (ST.mode === 'drive') initDrive();
+  });
+});
 function driveList(id){
   var host = $('#d-list'), msg = $('#d-msg');
   host.innerHTML = '<div class="muted" style="padding:6px"><i class="spin"></i></div>';
