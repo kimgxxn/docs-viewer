@@ -428,6 +428,10 @@ python3 docs_viewer.py --drive          # 마운트 자동 탐색해서 폴더�
 자동 허용하므로 포트를 바꿔도 됩니다. 권한은 **읽기 전용**(`drive.readonly`) 이며,
 refresh token 은 `gdrive_token.json` (0600) 에만 저장됩니다.
 
+> OAuth 동의 화면이 **테스트** 상태면 Google 이 refresh token 을 **7일 뒤 만료**시킵니다
+> (Drive 탭에 "Drive 인증이 만료되었습니다" 가 뜸). 동의 화면(Google Auth Platform → 대상)에서
+> 사용자 유형을 **내부**로 하거나 **앱 게시(프로덕션)** 를 누른 뒤 한 번 다시 연결하면 더는 끊기지 않습니다.
+
 연결하면 추가로 되는 것: `.gdoc`/`.gsheet`/`.gslides` **인라인 렌더**, Drive 탭에서
 폴더 탐색, 파일·폴더 링크 붙여넣어 바로 열기, Drive 전체 텍스트 검색, 동기화하지 않은 공유 문서 접근.
 

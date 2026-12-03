@@ -1933,9 +1933,14 @@ class Drive(object):
             if not t.get("refresh_token"):
                 raise PermissionError("Drive 인증이 필요합니다.")
             c = self.client()
-            r = http_json(GD_TOKEN, data={
-                "refresh_token": t["refresh_token"], "client_id": c["client_id"],
-                "client_secret": c.get("client_secret", ""), "grant_type": "refresh_token"})
+            try:
+                r = http_json(GD_TOKEN, data={
+                    "refresh_token": t["refresh_token"], "client_id": c["client_id"],
+                    "client_secret": c.get("client_secret", ""), "grant_type": "refresh_token"})
+            except urllib.error.HTTPError as e:
+                if e.code == 400:   # invalid_grant: refresh token 만료·취소 (OAuth 앱이 '테스트' 상태면 7일)
+                    raise PermissionError("Drive 인증이 만료되었습니다. 다시 연결하세요.")
+                raise
             t.update(r)
             t["expires_at"] = time.time() + float(r.get("expires_in", 3000)) - 60
             self.save_tok(t)
