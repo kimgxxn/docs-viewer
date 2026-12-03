@@ -4328,7 +4328,7 @@ function initDrive(){
   var mounts = (CFG && CFG.driveMounts) || [];
   var mountHint = mounts.length
     ? '<div class="card" style="font-size:12.5px"><b>로컬 마운트 감지</b>'
-      + '<div class="muted" style="margin:4px 0 6px">'
+      + '<div class="muted" style="margin:4px 0 6px;overflow-wrap:anywhere">'
       + mounts.map(esc).join('<br>') + '</div>'
       + 'Drive for Desktop 이 동기화한 파일은 <b>API 연결 없이</b> 폴더처럼 볼 수 있습니다. '
       + '<code>--drive</code> 옵션으로 폴더에 추가하세요. Google 문서/스프레드시트'
@@ -4346,11 +4346,15 @@ function initDrive(){
   }
   pane.innerHTML = ''
     + (st.authed ? '' : '<a class="btn" href="/oauth/start" target="_blank">Drive 연결</a>')
-    + '<div class="row"><input id="d-url" placeholder="폴더 URL 또는 ID (비우면 내 드라이브)">'
+    + '<div class="row"><input id="d-url" placeholder="파일·폴더 링크 또는 폴더 ID (비우면 내 드라이브)">'
     + '<button class="btn sec" id="d-go">열기</button></div>'
     + '<div id="d-msg" class="muted" style="font-size:12px"></div>'
     + '<div id="d-list" class="tree" style="padding:0"></div>' + mountHint;
-  $('#d-go').onclick = function(){ driveList($('#d-url').value.trim() || 'root'); };
+  $('#d-go').onclick = function(){
+    var v = $('#d-url').value.trim(), m = /\/d\/([\w-]{10,})/.exec(v);
+    if (m) go('drive', m[1]);           // .../file/d/ID/view, docs.google.com/.../d/ID/edit
+    else driveList(v || 'root');        // 폴더 링크 · 폴더 ID
+  };
   $('#d-url').addEventListener('keydown', function(e){
     if (e.key==='Enter') $('#d-go').click(); });
   var last = LS.get('driveLast', 'root');

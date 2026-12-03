@@ -429,7 +429,7 @@ python3 docs_viewer.py --drive          # 마운트 자동 탐색해서 폴더�
 refresh token 은 `gdrive_token.json` (0600) 에만 저장됩니다.
 
 연결하면 추가로 되는 것: `.gdoc`/`.gsheet`/`.gslides` **인라인 렌더**, Drive 탭에서
-폴더 탐색, Drive 전체 텍스트 검색, 동기화하지 않은 공유 문서 접근.
+폴더 탐색, 파일·폴더 링크 붙여넣어 바로 열기, Drive 전체 텍스트 검색, 동기화하지 않은 공유 문서 접근.
 
 ### 어느 쪽을 쓸까
 
